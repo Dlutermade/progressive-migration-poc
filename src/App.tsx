@@ -1,9 +1,10 @@
-import { HashRouter, Switch, Route } from "react-router-dom";
+import { HashRouter, Route, Switch } from "react-router-dom";
+import { useMemo } from "react";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import BaseLayout from "./layout/BaseLayout";
 import DynamicRoute from "./DynamicRoute";
-import { useMemo } from "react";
+import NewApp from "./new-src/Main";
 
 const safeTransformStringToURL = (urlString: string): URL => {
   return new URL(urlString);
@@ -18,16 +19,20 @@ const urlParser = (urlString: string) => {
 
 const hashPath = urlParser(location.href);
 
-const count = { current: 0 };
+const renderCountRef = { current: 0 };
 
 function App() {
-  // eslint-disable-next-line react-hooks/immutability
-  console.log("Current hash path:", hashPath, count.current++);
+  console.log("Current hash path:", hashPath, renderCountRef.current++);
 
-  // 動態路由
-  // dynamic routing
-
-  const specificRoutes = useMemo(() => [], []);
+  const specificRoutes = useMemo(
+    () => [
+      {
+        urlPatterns: [new RegExp("^#/new-src"), new RegExp("^#/post")],
+        route: <NewApp />,
+      },
+    ],
+    []
+  );
 
   const defaultRoute = useMemo(
     () => (

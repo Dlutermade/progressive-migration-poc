@@ -1,5 +1,5 @@
-import type { FC, PropsWithChildren } from "react";
 import { useHistory } from "react-router-dom";
+import type { FC, PropsWithChildren } from "react";
 
 const BaseLayout: FC<PropsWithChildren> = ({ children }) => {
   const hashHistory = useHistory();
@@ -28,7 +28,7 @@ const BaseLayout: FC<PropsWithChildren> = ({ children }) => {
         <button
           type="button"
           onClick={() => {
-            hashHistory.push("/newSrc/home");
+            hashHistory.push("/new-src/home");
           }}
         >
           go to newSrc/home via useHistory
@@ -40,7 +40,7 @@ const BaseLayout: FC<PropsWithChildren> = ({ children }) => {
         <br />
         <a href="#/about">go to about via anchor</a>
         <br />
-        <a href="#/newSrc/home">go to newSrc/home via anchor</a>
+        <a href="#/new-src/home">go to newSrc/home via anchor</a>
       </div>
 
       {children}

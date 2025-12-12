@@ -1,10 +1,11 @@
-import { useEffect, useState, type FC, type ReactElement } from "react";
+import { useEffect, useState } from "react";
+import type { FC, ReactElement } from "react";
 
 type DynamicRouteProps = {
-  specificRoutes: {
-    urlPatterns: string[];
+  specificRoutes: Array<{
+    urlPatterns: Array<string | RegExp>;
     route: ReactElement;
-  }[];
+  }>;
   defaultRoute: ReactElement;
 };
 
@@ -22,7 +23,25 @@ const DynamicRoute: FC<DynamicRouteProps> = ({
     const handleHashChange = () => {
       const hashPath = location.hash.split("?")[0];
       const matchedIndex = specificRoutes.findIndex((routeConfig) =>
-        routeConfig.urlPatterns.includes(hashPath)
+        routeConfig.urlPatterns.some((pattern) => {
+          console.log(
+            "[DynamicRoute] matching hashPath:",
+            hashPath,
+            "with pattern:",
+            pattern
+          );
+
+          console.log(
+            "[DynamicRoute] match result:",
+            pattern instanceof RegExp
+              ? pattern.test(hashPath)
+              : pattern === hashPath
+          );
+
+          return pattern instanceof RegExp
+            ? pattern.test(hashPath)
+            : pattern === hashPath;
+        })
       );
       setCurrentRouteIndex(matchedIndex);
     };
@@ -36,6 +55,7 @@ const DynamicRoute: FC<DynamicRouteProps> = ({
 
   const matchedRoute = specificRoutes[currentRouteIndex];
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (matchedRoute) {
     return matchedRoute.route;
   }
