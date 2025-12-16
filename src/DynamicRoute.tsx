@@ -47,6 +47,7 @@ const DynamicRoute: FC<DynamicRouteProps> = ({
     };
 
     window.addEventListener("hashchange", handleHashChange);
+    handleHashChange(); // Initial check on mount
 
     return () => {
       window.removeEventListener("hashchange", handleHashChange);
